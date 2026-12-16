@@ -156,4 +156,14 @@ function resetStats(){if(confirm('Effacer tous tes scores et statistiques ?')){s
 renderLists();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+
+<script id="app-tab-back-navigation">
+(()=>{
+ const active=()=>(document.querySelector('.screen.active')?.id||'home');
+ let current=active(),restoring=false;
+ history.replaceState({...history.state,appTab:current},'',location.href);
+ document.addEventListener('click',()=>{setTimeout(()=>{const next=active();if(!restoring&&next&&next!==current){current=next;history.pushState({...history.state,appTab:next},'',location.href)}},0)});
+ window.addEventListener('popstate',event=>{const id=event.state?.appTab;if(!id||id===current)return;restoring=true;try{if(typeof window.showScreen==='function')window.showScreen(id);current=active()}finally{setTimeout(()=>{restoring=false;current=active()},30)}});
+})();
+</script>
 </body></html>
