@@ -8,7 +8,7 @@
 <link rel="manifest" href="manifest.json">
 <title>Ma GameBox</title>
 <style>
-:root{--bg:#0b1020;--panel:#151e35;--panel2:#1d2945;--text:#f4f7ff;--muted:#aab5d0;--cyan:#37e0cf;--pink:#ff65b8;--yellow:#ffd166;--line:#2a3859}
+:root{--bg:#0b1020;--panel:#151e35;--panel2:#1d2945;--text:#f4f7ff;--muted:#aab5d0;--cyan:#37e0cf;--pink:#ff65b8;--yellow:#ffd166;--line:#2a3859;--green:#42df91}
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 85% 0%,#263c68 0,transparent 34%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
 header{padding:22px 18px 12px;max-width:1000px;margin:auto}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border-radius:16px;background:linear-gradient(135deg,var(--cyan),#5978ff 55%,var(--pink));display:grid;place-items:center;font-size:25px;box-shadow:0 8px 24px #37e0cf33}
 h1{font-size:25px;margin:0;letter-spacing:-.7px}header p{margin:5px 0 0;color:var(--muted);font-size:13px}
@@ -20,7 +20,17 @@ button,.btn{border:0;border-radius:13px;padding:11px 15px;background:linear-grad
 .game-top{display:flex;align-items:center;gap:10px;margin:8px 0 18px}.game-top h2{margin:0;font-size:21px;flex:1}.game-area{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:16px;text-align:center}.hint{color:var(--muted);font-size:13px;line-height:1.5}.board2048{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;max-width:340px;margin:15px auto;background:#263451;padding:8px;border-radius:14px}.tile{aspect-ratio:1;border-radius:9px;background:#34425f;display:grid;place-items:center;font-size:clamp(17px,5vw,25px);font-weight:800}.v2{background:#d8e6e9;color:#203044}.v4{background:#a9e3dc;color:#203044}.v8{background:#52c9bf;color:#092b35}.v16{background:#4b9de2}.v32{background:#776fe0}.v64{background:#b56be0}.v128,.v256,.v512,.v1024,.v2048{background:#ffbf69;color:#34200b}
 .memory{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:15px auto}.mem{aspect-ratio:1;border-radius:12px;background:#263451;border:1px solid #405277;color:white;font-size:26px}.mem.open{background:#e2f5f2;color:#132b38}.mem.done{background:#245d5b;color:#b9fff4}
 .quiz-options{display:grid;gap:9px;margin:15px auto;max-width:420px}.quiz-options button{background:var(--panel2);border:1px solid var(--line);color:var(--text);text-align:left}.quiz-options button:active{border-color:var(--cyan)}
-#snakeCanvas{width:min(100%,340px);background:#07111d;border-radius:12px;touch-action:none}.controls{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:12px}.controls button{padding:10px}.controls .empty{visibility:hidden}
+#snakeCanvas{width:min(100%,360px);background:#07111d;border:2px solid #31506a;border-radius:18px;touch-action:none;box-shadow:0 12px 35px #0007}
+.game-settings{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;margin:10px 0}
+.game-settings select{background:#0d1528;color:#fff;border:1px solid var(--line);border-radius:10px;padding:9px}
+.cards-board{display:grid;grid-template-columns:repeat(7,minmax(34px,1fr));gap:5px;max-width:650px;margin:14px auto;min-height:250px}
+.card-pile{min-height:95px;border:1px dashed #53627d;border-radius:9px;padding:3px;position:relative;background:#0d1829}
+.playing-card{width:100%;min-height:48px;border-radius:7px;background:#f4f4ef;color:#172238;border:1px solid #cbd1d9;font-weight:800;font-size:clamp(10px,2.7vw,15px);padding:4px 1px;display:block;margin-bottom:-2px;box-shadow:0 2px 3px #0004}
+.playing-card.red{color:#d83255}.playing-card.back{background:linear-gradient(135deg,#244a80,#172b52);color:#fff;border:2px solid #92b7ef}
+.card-pile .pile-label{font-size:10px;color:#9eacc7}
+.race-canvas{width:min(100%,360px);border-radius:16px;background:#172333;border:2px solid #40516b;touch-action:none}
+.race-controls{display:flex;justify-content:center;gap:18px;margin:12px}
+.controls{display:grid;grid-template-columns:repeat(3,54px);gap:6px;justify-content:center;margin:12px}.controls button{padding:10px}.controls .empty{visibility:hidden}
 input{background:#0d1528;border:1px solid var(--line);border-radius:10px;color:white;padding:10px;width:100%;margin:8px 0}
 .listrow{display:flex;justify-content:space-between;padding:13px 2px;border-bottom:1px solid var(--line);color:var(--muted)}
 @media(min-width:650px){.grid{grid-template-columns:repeat(3,1fr)}.hero{padding:30px}.hero h2{font-size:30px}}
@@ -31,7 +41,7 @@ input{background:#0d1528;border:1px solid var(--line);border-radius:10px;color:w
 <main>
 <section id="home" class="screen active">
  <div class="hero"><h2>Prêt à jouer ?</h2><p>Fais une petite partie, bats tes records et amuse-toi. Tes jeux restent disponibles hors connexion après le premier chargement.</p></div>
- <div class="section-title"><h2>⭐ À découvrir</h2><span>6 jeux disponibles</span></div>
+ <div class="section-title"><h2>⭐ À découvrir</h2><span>8 jeux disponibles</span></div>
  <div class="grid" id="homeGames"></div>
  <div class="section-title"><h2>🏆 Mes statistiques</h2><span>Sur cet appareil</span></div>
  <div class="stats"><div class="stat"><strong id="played">0</strong><small>Parties lancées</small></div><div class="stat"><strong id="record">0</strong><small>Meilleur score</small></div><div class="stat"><strong id="favCount">0</strong><small>Favoris</small></div></div>
@@ -49,7 +59,9 @@ const games=[
 {id:'snake',name:'Snake',emoji:'🐍',desc:'Attrape les pommes sans te mordre.',cat:'Arcade'},
 {id:'quiz',name:'Quiz express',emoji:'💡',desc:'Teste tes connaissances.',cat:'Quiz'},
 {id:'tap',name:'Réflexes',emoji:'⚡',desc:'Tape dès que le signal apparaît.',cat:'Arcade'},
-{id:'guess',name:'Nombre mystère',emoji:'🎯',desc:'Trouve le nombre secret.',cat:'Casse-tête'}
+{id:'guess',name:'Nombre mystère',emoji:'🎯',desc:'Trouve le nombre secret.',cat:'Casse-tête'},
+{id:'solitaire',name:'Solitaire',emoji:'🃏',desc:'Range toutes les cartes par couleur.',cat:'Cartes'},
+{id:'race',name:'Course turbo',emoji:'🏎️',desc:'Évite les voitures et fonce vers le record.',cat:'Course'}
 ];
 let current='2048';let stats=JSON.parse(localStorage.gbStats||'{"played":0,"scores":{}}');let favs=JSON.parse(localStorage.gbFavs||'[]');
 function save(){localStorage.gbStats=JSON.stringify(stats);localStorage.gbFavs=JSON.stringify(favs);renderStats()}
@@ -62,13 +74,73 @@ function updateFavButton(){favButton.textContent=favs.includes(current)?'♥':'�
 function showScreen(id){document.querySelectorAll('.screen').forEach(x=>x.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('active',x.dataset.screen===id));if(id!=='play')renderLists()}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>showScreen(b.dataset.screen));
 function score(id,n){stats.scores[id]=Math.max(stats.scores[id]||0,n);save();renderLists()}
-function startGame(id){current=id;let g=games.find(x=>x.id===id);gameTitle.textContent=g.name;updateFavButton();stats.played++;save();showScreen('play');({ '2048':game2048,'memory':gameMemory,'snake':gameSnake,'quiz':gameQuiz,'tap':gameTap,'guess':gameGuess})[id]()}
+function startGame(id){current=id;let g=games.find(x=>x.id===id);gameTitle.textContent=g.name;updateFavButton();stats.played++;save();showScreen('play');({ '2048':game2048,'memory':gameMemory,'snake':gameSnake,'quiz':gameQuiz,'tap':gameTap,'guess':gameGuess,'solitaire':gameSolitaire,'race':gameRace})[id]()}
 function game2048(){let a=Array(16).fill(0);function spawn(){let e=a.map((v,i)=>v?null:i).filter(v=>v!==null);if(e.length)a[e[Math.random()*e.length|0]]=Math.random()<.9?2:4}spawn();spawn();let s=0;gameArea.innerHTML=`<p class="hint">Utilise les flèches du clavier ou glisse sur le plateau.</p><b>Score : <span id="s2048">0</span></b><div class="board2048" id="b2048"></div><button class="secondary" onclick="game2048()">Recommencer</button>`;let board=document.getElementById('b2048');function draw(){board.innerHTML=a.map(v=>`<div class="tile ${v?'v'+v:''}">${v||''}</div>`).join('');document.getElementById('s2048').textContent=s;score('2048',s)}function move(dir){let old=a.slice();for(let line=0;line<4;line++){let ids=Array.from({length:4},(_,i)=>dir==='left'?line*4+i:dir==='right'?line*4+3-i:dir==='up'?i*4+line:(3-i)*4+line);let vals=ids.map(i=>a[i]).filter(Boolean),out=[];for(let j=0;j<vals.length;j++){if(vals[j]===vals[j+1]){out.push(vals[j]*2);s+=vals[j]*2;j++}else out.push(vals[j])}while(out.length<4)out.push(0);ids.forEach((ix,j)=>a[ix]=out[j])}if(a.some((v,i)=>v!==old[i]))spawn();draw()}window.onkeydown=e=>{let m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down'};if(m[e.key]&&document.getElementById('play').classList.contains('active')){e.preventDefault();move(m[e.key])}};let sx=0,sy=0;board.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};board.ontouchend=e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>20)move(Math.abs(dx)>Math.abs(dy)?(dx>0?'right':'left'):(dy>0?'down':'up'))};draw()}
 function gameMemory(){let vals=['🍋','🚀','🐸','🎧','🌈','🍕','⚽','🐼'];let deck=[...vals,...vals].sort(()=>Math.random()-.5),open=[],done=[],moves=0;gameArea.innerHTML=`<p class="hint">Retourne deux cartes et retrouve les paires.</p><b>Coups : <span id="moves">0</span></b><div class="memory" id="mem"></div><button class="secondary" onclick="gameMemory()">Nouvelle partie</button>`;let root=document.getElementById('mem');function draw(){root.innerHTML=deck.map((v,i)=>`<button class="mem ${open.includes(i)?'open':''} ${done.includes(i)?'done':''}" onclick="flip(${i})">${open.includes(i)||done.includes(i)?v:'?'}</button>`).join('')}window.flip=i=>{if(open.length===2||open.includes(i)||done.includes(i))return;open.push(i);draw();if(open.length===2){moves++;document.getElementById('moves').textContent=moves;if(deck[open[0]]===deck[open[1]]){done.push(...open);open=[];draw();if(done.length===16)score('memory',Math.max(1,100-moves))}else setTimeout(()=>{open=[];draw()},700)}};draw()}
-function gameSnake(){gameArea.innerHTML=`<p class="hint">Utilise les flèches ou les boutons. Mange les pommes !</p><b>Score : <span id="snakeScore">0</span></b><br><canvas id="snakeCanvas" width="320" height="320"></canvas><div class="controls"><span class="empty"></span><button onclick="snakeDir(0,-1)">▲</button><span class="empty"></span><button onclick="snakeDir(-1,0)">◀</button><button onclick="snakeDir(0,1)">▼</button><button onclick="snakeDir(1,0)">▶</button></div><button class="secondary" onclick="gameSnake()">Recommencer</button><p class="hint" id="snakeMsg"></p>`;let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d'),snake=[{x:8,y:8},{x:7,y:8},{x:6,y:8}],dir={x:1,y:0},food={x:13,y:8},pts=0,alive=true;window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)dir={x,y}};window.onkeydown=e=>{if(e.key==='ArrowUp')snakeDir(0,-1);if(e.key==='ArrowDown')snakeDir(0,1);if(e.key==='ArrowLeft')snakeDir(-1,0);if(e.key==='ArrowRight')snakeDir(1,0)};function tick(){if(!alive)return;let h={x:snake[0].x+dir.x,y:snake[0].y+dir.y};if(h.x<0||h.y<0||h.x>=16||h.y>=16||snake.some(p=>p.x===h.x&&p.y===h.y)){alive=false;document.getElementById('snakeMsg').textContent='Partie terminée !';score('snake',pts);return}snake.unshift(h);if(h.x===food.x&&h.y===food.y){pts+=10;food={x:Math.random()*16|0,y:Math.random()*16|0};document.getElementById('snakeScore').textContent=pts}else snake.pop();ctx.fillStyle='#07111d';ctx.fillRect(0,0,320,320);ctx.fillStyle='#37e0cf';snake.forEach(p=>ctx.fillRect(p.x*20+1,p.y*20+1,18,18));ctx.fillStyle='#ff65b8';ctx.beginPath();ctx.arc(food.x*20+10,food.y*20+10,8,0,7);ctx.fill();setTimeout(tick,125)}tick()}
+function gameSnake(){
+gameArea.innerHTML=`<p class="hint">Choisis ton rythme, puis guide le serpent avec les flèches ou les commandes.</p>
+<div class="game-settings"><label for="snakeSpeed">Vitesse</label><select id="snakeSpeed"><option value="220">🐢 Tranquille</option><option value="160" selected>🐍 Normal</option><option value="110">⚡ Rapide</option></select><b>Score : <span id="snakeScore">0</span></b></div>
+<canvas id="snakeCanvas" width="360" height="360"></canvas>
+<div class="controls"><span class="empty"></span><button onclick="snakeDir(0,-1)">▲</button><span class="empty"></span><button onclick="snakeDir(-1,0)">◀</button><button onclick="snakeDir(0,1)">▼</button><button onclick="snakeDir(1,0)">▶</button></div>
+<button class="secondary" onclick="gameSnake()">Recommencer</button><p class="hint" id="snakeMsg">🍎 Mange les pommes pour grandir !</p>`;
+let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d'),cell=22,grid=16;
+let snake=[{x:7,y:8},{x:6,y:8},{x:5,y:8},{x:4,y:8}],dir={x:1,y:0},nextDir={x:1,y:0},food={x:12,y:8},pts=0,alive=true,timer=null;
+window.snakeDir=(x,y)=>{if(x!==-dir.x||y!==-dir.y)nextDir={x,y}};
+window.onkeydown=e=>{if(!document.getElementById('play').classList.contains('active')||current!=='snake')return;let m={ArrowUp:[0,-1],ArrowDown:[0,1],ArrowLeft:[-1,0],ArrowRight:[1,0]};if(m[e.key]){e.preventDefault();snakeDir(...m[e.key])}};
+function apple(){let p;do{p={x:Math.random()*grid|0,y:Math.random()*grid|0}}while(snake.some(s=>s.x===p.x&&s.y===p.y));food=p}
+function draw(){
+ctx.fillStyle='#102536';ctx.fillRect(0,0,360,360);
+ctx.strokeStyle='#1b3a4b';ctx.lineWidth=1;for(let i=0;i<=grid;i++){ctx.beginPath();ctx.moveTo(i*cell,0);ctx.lineTo(i*cell,360);ctx.stroke();ctx.beginPath();ctx.moveTo(0,i*cell);ctx.lineTo(360,i*cell);ctx.stroke()}
+ctx.save();ctx.shadowColor='#ff527e';ctx.shadowBlur=15;ctx.fillStyle='#f64d72';ctx.beginPath();ctx.arc(food.x*cell+11,food.y*cell+12,8,0,Math.PI*2);ctx.fill();ctx.fillStyle='#49d887';ctx.fillRect(food.x*cell+10,food.y*cell+2,3,6);ctx.restore();
+snake.forEach((p,i)=>{let x=p.x*cell+2,y=p.y*cell+2;ctx.save();ctx.shadowColor=i?'#23c9a0':'#70ffbf';ctx.shadowBlur=i?5:12;let grad=ctx.createLinearGradient(x,y,x+18,y+18);grad.addColorStop(0,i?'#30d8ad':'#9affc4');grad.addColorStop(1,i?'#138b7a':'#24c99a');ctx.fillStyle=grad;ctx.beginPath();ctx.roundRect(x,y,18,18,7);ctx.fill();ctx.restore();if(i===0){ctx.fillStyle='#062b2a';let ex=dir.x===1?x+13:dir.x===-1?x+5:x+5,ey=dir.y===1?y+13:dir.y===-1?y+5:y+5;ctx.beginPath();ctx.arc(ex,ey,2,0,7);ctx.arc(ex+(dir.x===0?8:0),ey+(dir.y===0?8:0),2,0,7);ctx.fill();}});
+}
+function tick(){if(!alive)return;dir=nextDir;let head={x:snake[0].x+dir.x,y:snake[0].y+dir.y};let eating=head.x===food.x&&head.y===food.y;let body=eating?snake:snake.slice(0,-1);
+if(head.x<0||head.y<0||head.x>=grid||head.y>=grid||body.some(p=>p.x===head.x&&p.y===head.y)){alive=false;document.getElementById('snakeMsg').textContent='💥 Partie terminée ! Score : '+pts;score('snake',pts);return}
+snake.unshift(head);if(eating){pts+=10;document.getElementById('snakeScore').textContent=pts;apple()}else snake.pop();draw();timer=setTimeout(tick,Number(document.getElementById('snakeSpeed').value))}
+document.getElementById('snakeSpeed').onchange=()=>{if(timer){clearTimeout(timer);timer=setTimeout(tick,Number(document.getElementById('snakeSpeed').value))}};
+let sx=0,sy=0;c.ontouchstart=e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY};c.ontouchend=e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.max(Math.abs(dx),Math.abs(dy))>18)snakeDir(Math.abs(dx)>Math.abs(dy)?(dx>0?1:-1):0,Math.abs(dy)>Math.abs(dx)?(dy>0?1:-1):0)};
+draw();tick();
+}
 function gameQuiz(){let qs=[['Quelle est la capitale de l’Italie ?',['Rome','Madrid','Lisbonne'],0],['Combien font 7 × 8 ?',['54','56','64'],1],['Quelle planète est surnommée la planète rouge ?',['Vénus','Mars','Jupiter'],1],['Quel animal est le plus grand ?',['Éléphant d’Afrique','Girafe','Baleine bleue'],2],['Combien de côtés a un hexagone ?',['5','6','8'],1]];let i=0,pts=0;function draw(){if(i===qs.length){gameArea.innerHTML=`<h3>Terminé ! 🎉</h3><p>Ton score : ${pts}/${qs.length}</p><button onclick="gameQuiz()">Rejouer</button>`;score('quiz',pts);return}let q=qs[i];gameArea.innerHTML=`<p class="hint">Question ${i+1} sur ${qs.length}</p><h3>${q[0]}</h3><div class="quiz-options">${q[1].map((v,j)=>`<button onclick="answer(${j})">${v}</button>`).join('')}</div>`}window.answer=n=>{if(n===qs[i][2])pts++;i++;draw()};draw()}
 function gameTap(){let ready=false,go=false,start=0;gameArea.innerHTML=`<h3 id="tapTitle">Prêt à tester tes réflexes ?</h3><p class="hint">Appuie sur démarrer, attends que l'écran devienne vert puis tape le plus vite possible.</p><button id="tapBtn">Démarrer</button><p id="tapResult"></p>`;let b=document.getElementById('tapBtn'),t=document.getElementById('tapTitle');b.onclick=()=>{if(!ready){ready=true;b.textContent='Attends le vert…';b.style.background='#b54a70';setTimeout(()=>{if(ready){go=true;start=performance.now();b.textContent='MAINTENANT !';b.style.background='#37d69a'}},1200+Math.random()*2500)}else if(go){let ms=Math.round(performance.now()-start);ready=false;go=false;b.textContent='Recommencer';document.getElementById('tapResult').textContent=`Ton temps : ${ms} ms`;score('tap',Math.max(0,1000-ms))}else{ready=false;b.textContent='Trop tôt ! Recommencer';b.style.background='';}}}
 function gameGuess(){let n=(Math.random()*100|0)+1,tries=0;gameArea.innerHTML=`<p class="hint">J’ai choisi un nombre entre 1 et 100. À toi de jouer !</p><input id="guessInput" type="number" min="1" max="100" placeholder="Ton nombre"><button onclick="checkGuess()">Valider</button><p id="guessMsg"></p>`;window.checkGuess=()=>{let v=Number(guessInput.value);if(v<1||v>100)return;tries++;guessMsg.textContent=v===n?`Bravo ! Trouvé en ${tries} essai(s). 🎉`:v<n?'C’est plus grand !':'C’est plus petit !';if(v===n)score('guess',Math.max(1,101-tries))}}
+
+function gameSolitaire(){
+const suits=['♠','♥','♦','♣'],names=['A','2','3','4','5','6','7','8','9','10','V','D','R'];
+let deck=suits.flatMap((s,si)=>names.map((n,v)=>({s,n,v:v+1,red:si===1||si===2,id:si+'-'+v}))).sort(()=>Math.random()-.5);
+let cols=Array.from({length:7},(_,i)=>deck.splice(0,i+1).map((c,j)=>({...c,up:j===i}))),stock=deck,discard=[],found=[[],[],[],[]],selected=null,moves=0;
+gameArea.innerHTML=`<p class="hint">Déplace les cartes en alternant les couleurs et en ordre décroissant. Les as vont en haut par famille.</p>
+<div style="display:flex;justify-content:space-around;gap:8px;margin:10px auto;max-width:600px"><button class="secondary" id="drawStock">Pioche : <span id="stockN"></span></button><div id="waste" class="card-pile" style="width:60px"></div>${suits.map((s,i)=>`<div class="card-pile" style="width:60px" id="foundation${i}"><span class="pile-label">${s}</span></div>`).join('')}</div>
+<div class="cards-board" id="solCols"></div><p class="hint" id="solMsg">Choisis une carte puis sa destination.</p><button class="secondary" onclick="gameSolitaire()">Nouvelle donne</button>`;
+const root=document.getElementById('solCols');
+function cardHTML(c,idx,where){return `<button class="playing-card ${c.red?'red':''} ${c.up?'':'back'}" data-where="${where}" data-idx="${idx}">${c.up?c.n+c.s:'◆'}</button>`}
+function draw(){
+document.getElementById('stockN').textContent=stock.length;document.getElementById('waste').innerHTML=discard.length?cardHTML(discard[discard.length-1],discard.length-1,'waste'):'<span class="pile-label">Défausse</span>';
+found.forEach((p,i)=>document.getElementById('foundation'+i).innerHTML=p.length?cardHTML(p[p.length-1],p.length-1,'f'+i):'<span class="pile-label">'+suits[i]+'</span>');
+root.innerHTML=cols.map((p,i)=>`<div class="card-pile" data-col="${i}">${p.length?p.map((c,j)=>cardHTML(c,j,'c'+i)).join(''):'<span class="pile-label">Vide</span>'}</div>`).join('');
+document.querySelectorAll('.playing-card').forEach(b=>b.onclick=()=>choose(b.dataset.where,Number(b.dataset.idx)));
+document.querySelectorAll('[data-col]').forEach(b=>b.onclick=e=>{if(e.target===b)placeCol(Number(b.dataset.col))});
+}
+function choose(where,idx){let pile=where==='waste'?discard:where[0]==='c'?cols[Number(where.slice(1))]:found[Number(where.slice(1))];if(!pile||!pile[idx]||!pile[idx].up)return;selected={where,idx};document.getElementById('solMsg').textContent='Carte sélectionnée : '+pile[idx].n+pile[idx].s+'. Choisis une colonne ou une fondation.';document.querySelectorAll('.playing-card').forEach(x=>x.style.outline='');let b=document.querySelector('[data-where="'+where+'"][data-idx="'+idx+'"]');if(b)b.style.outline='3px solid #37e0cf'}
+function takeSelected(){let p=selected.where==='waste'?discard:cols[Number(selected.where.slice(1))];let moving=p.splice(selected.idx);if(selected.where[0]==='c'&&p.length)p[p.length-1].up=true;return moving}
+function placeCol(i){if(!selected)return;let src=selected.where;if(src[0]==='f')return;let moving=(src==='waste'?discard:cols[Number(src.slice(1))]).slice(selected.idx);let top=cols[i].at(-1);let first=moving[0];if((!top&&first.v===13)||(top&&top.up&&top.v===first.v+1&&top.red!==first.red)){let cards=takeSelected();cols[i].push(...cards);selected=null;moves++;draw()} }
+document.getElementById('drawStock').onclick=()=>{selected=null;if(stock.length)discard.push({...stock.pop(),up:true});else if(discard.length){stock=discard.reverse().map(c=>({...c,up:false}));discard=[]}draw()};
+found.forEach((_,i)=>document.getElementById('foundation'+i).onclick=()=>{if(!selected||selected.where[0]==='f')return;let pile=selected.where==='waste'?discard:cols[Number(selected.where.slice(1))],card=pile[selected.idx],top=found[i].at(-1);if(card&&card.v===(top?top.v+1:1)&&suits[i]===card.s){let cards=takeSelected();found[i].push(cards[0]);selected=null;moves++;draw();if(found.every(x=>x.length===13)){document.getElementById('solMsg').textContent='Bravo, solitaire gagné ! 🎉';score('solitaire',Math.max(1,500-moves))}}});
+draw();
+}
+function gameRace(){
+gameArea.innerHTML=`<p class="hint">Évite les voitures et tiens le plus longtemps possible ! Déplace-toi avec les flèches ou les boutons.</p><b>Score : <span id="raceScore">0</span></b><br><canvas id="raceCanvas" class="race-canvas" width="360" height="480"></canvas><div class="race-controls"><button onclick="raceMove(-1)">◀ Gauche</button><button onclick="raceMove(1)">Droite ▶</button></div><button class="secondary" onclick="gameRace()">Recommencer</button><p id="raceMsg" class="hint">Bonne route !</p>`;
+let c=document.getElementById('raceCanvas'),ctx=c.getContext('2d'),lane=1,obstacles=[],pts=0,alive=true,frame=0,raf;
+window.raceMove=d=>lane=Math.max(0,Math.min(2,lane+d));
+window.onkeydown=e=>{if(!document.getElementById('play').classList.contains('active')||current!=='race')return;if(e.key==='ArrowLeft'){e.preventDefault();raceMove(-1)}if(e.key==='ArrowRight'){e.preventDefault();raceMove(1)}};
+function car(x,y,color){ctx.fillStyle=color;ctx.beginPath();ctx.roundRect(x-23,y-38,46,76,11);ctx.fill();ctx.fillStyle='#b9e8ff';ctx.fillRect(x-15,y-25,30,18);ctx.fillStyle='#172333';ctx.fillRect(x-28,y-25,7,17);ctx.fillRect(x+21,y-25,7,17);ctx.fillRect(x-28,y+15,7,17);ctx.fillRect(x+21,y+15,7,17);ctx.fillStyle='#fff4a8';ctx.fillRect(x-16,y-36,9,5);ctx.fillRect(x+7,y-36,9,5)}
+function loop(){if(!alive)return;frame++;ctx.fillStyle='#273b38';ctx.fillRect(0,0,360,480);ctx.fillStyle='#303744';ctx.fillRect(30,0,300,480);ctx.strokeStyle='#e8e4c9';ctx.lineWidth=4;ctx.setLineDash([25,22]);ctx.lineDashOffset=-(frame*5)%47;ctx.beginPath();ctx.moveTo(130,0);ctx.lineTo(130,480);ctx.moveTo(230,0);ctx.lineTo(230,480);ctx.stroke();ctx.setLineDash([]);
+if(frame%48===0)obstacles.push({lane:Math.random()*3|0,y:-55});obstacles.forEach(o=>{o.y+=4+Math.min(5,pts/150);car(80+o.lane*100,o.y,'#f05b78')});obstacles=obstacles.filter(o=>o.y<530);
+let px=80+lane*100;car(px,410,'#38d9c2');if(obstacles.some(o=>o.lane===lane&&o.y>350&&o.y<465)){alive=false;document.getElementById('raceMsg').textContent='💥 Collision ! Score : '+pts;score('race',pts);return}
+if(frame%6===0){pts++;document.getElementById('raceScore').textContent=pts}raf=requestAnimationFrame(loop)}
+loop();
+}
+
 function resetStats(){if(confirm('Effacer tous tes scores et statistiques ?')){stats={played:0,scores:{}};save();renderLists()}}
 renderLists();
 if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
