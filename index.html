@@ -166,4 +166,32 @@ if('serviceWorker'in navigator)window.addEventListener('load',()=>navigator.serv
  window.addEventListener('popstate',event=>{const id=event.state?.appTab;if(!id||id===current)return;restoring=true;try{if(typeof window.showScreen==='function')window.showScreen(id);current=active()}finally{setTimeout(()=>{restoring=false;current=active()},30)}});
 })();
 </script>
+<script id="app-swipe-navigation">
+(()=>{
+ const nav=document.querySelector('nav.tabs, .legacy-tabs, nav.bottom-nav, body>nav');
+ const buttons=()=>Array.from(nav?.querySelectorAll('button[data-view],button[data-tab],button[data-screen]')||[]).filter(b=>!b.disabled);
+ const activeId=()=>{
+  const b=buttons().find(x=>x.classList.contains('active'));
+  if(b)return b.dataset.view||b.dataset.tab||b.dataset.screen;
+  return document.querySelector('.view.active,.screen.active,main>section:not(.hidden)')?.id||'';
+ };
+ let start=null;
+ document.addEventListener('touchstart',e=>{
+  if(e.touches.length!==1||!nav||!buttons().length)return;
+  const t=e.target;
+  if(t.closest('nav,button,a,input,textarea,select,canvas,[contenteditable="true"],.game-area,.game-board,[data-no-swipe]')){start=null;return}
+  start={x:e.touches[0].clientX,y:e.touches[0].clientY};
+ },{passive:true});
+ document.addEventListener('touchend',e=>{
+  if(!start||e.changedTouches.length!==1)return;
+  const dx=e.changedTouches[0].clientX-start.x,dy=e.changedTouches[0].clientY-start.y;start=null;
+  if(Math.abs(dx)<65||Math.abs(dx)<Math.abs(dy)*1.25)return;
+  if(document.body.classList.contains('game-mode')||document.getElementById('play')?.classList.contains('active'))return;
+  const list=buttons(),id=activeId(),i=list.findIndex(b=>(b.dataset.view||b.dataset.tab||b.dataset.screen)===id);
+  if(i<0)return;
+  const next=list[i+(dx<0?1:-1)];
+  if(next)next.click();
+ },{passive:true});
+})();
+</script>
 </body></html>
